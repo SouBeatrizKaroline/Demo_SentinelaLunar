@@ -4,7 +4,10 @@
 
 Um laboratório interativo para explorar recursos lunares, comparar regiões e testar premissas de missão. A SENTINELA transforma uma lista de possibilidades em uma discussão estruturada sobre evidência, capacidade operacional e próxima investigação.
 
-[Explorar a metodologia](./docs/metodologia.md) · [Consultar fontes](./docs/fontes.md) · [Ver o escopo do desafio](./docs/desafio.md) · [Contribuir](./CONTRIBUTING.md)
+[Abrir demonstração](https://soubeatrizkaroline.github.io/sentinela-lunar/) · [Explorar a metodologia](./docs/metodologia.md) · [Consultar fontes](./docs/fontes.md) · [Contribuir](./CONTRIBUTING.md)
+
+![Qualidade](https://github.com/SouBeatrizKaroline/sentinela-lunar/actions/workflows/ci.yml/badge.svg)
+![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-7c9b51)
 
 ![Interface da SENTINELA Lunar com mapa de regiões e painel de cenário](./docs/preview.png)
 
@@ -30,7 +33,7 @@ O MVP trabalha com três frentes: **água, produção de oxigênio e terras rara
 
 ## Começar em dois minutos
 
-Tenha Node.js 22 ou superior e npm instalados. As dependências e os scripts estão em [package.json](./package.json).
+Tenha Node.js 22.12 ou superior e npm instalados. As dependências e os scripts estão em [package.json](./package.json).
 
 ```bash
 git clone https://github.com/SouBeatrizKaroline/sentinela-lunar.git
@@ -106,6 +109,7 @@ Todos os links de referência utilizados na documentação estão reunidos aqui.
 | [INPE: clima espacial](https://www.gov.br/inpe/pt-br/area-conhecimento/engenharia-e-ciencias-espaciais/cgce/ciencia-espacial/clima-espacial) | Referência brasileira complementar, sem previsão lunar integrada. |
 | [Serviço Geológico do Brasil: dados abertos](https://opendata.sgb.gov.br/) | Referência de organização de informações geocientíficas. |
 | [NASA SVS: CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/) | Origem da textura lunar usada na interface. Uso visual; não alimenta o cálculo ou valida os marcadores. |
+| [NASA SVS: textura lunar 2K](https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_2k.jpg) | Arquivo de imagem incluído no projeto, com crédito ao NASA Scientific Visualization Studio. |
 
 As observações e seus limites estão detalhados em [fontes e rastreabilidade](./docs/fontes.md).
 
@@ -114,7 +118,16 @@ As observações e seus limites estão detalhados em [fontes e rastreabilidade](
 - [Metodologia e limites](./docs/metodologia.md)
 - [Fontes e rastreabilidade](./docs/fontes.md)
 - [Arquitetura e decisões técnicas](./docs/arquitetura.md)
+- [Validação do MVP](./docs/validacao.md)
 - [Uso no Space Mining Challenge](./docs/desafio.md)
 - [Guia de contribuição](./CONTRIBUTING.md)
 
 Projeto independente de portfólio e pesquisa exploratória. As instituições citadas são fontes de referência e não endossam a aplicação.
+
+## Licença e materiais de terceiros
+
+O código deste projeto está disponível sob a [licença MIT](./LICENSE). A textura lunar mantém o crédito ao NASA Scientific Visualization Studio e não constitui dado de análise neste MVP. As fontes tipográficas DM Sans e Space Grotesk usam a SIL Open Font License, incluída em [licenças tipográficas](./public/font-licenses.txt). Dados, publicações e marcas de terceiros permanecem sujeitos às condições de seus respectivos responsáveis.
+
+## Publicação
+
+O GitHub Actions verifica tipos, executa os testes e gera a aplicação. A demonstração é publicada no GitHub Pages após a validação. Para hospedar em outro serviço estático, publique o conteúdo de `dist/` após executar `npm run build`.
