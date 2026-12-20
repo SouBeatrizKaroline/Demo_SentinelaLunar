@@ -4,9 +4,9 @@
 
 Um laboratório interativo para explorar recursos lunares, comparar regiões e testar premissas de missão. A SENTINELA transforma uma lista de possibilidades em uma discussão estruturada sobre evidência, capacidade operacional e próxima investigação.
 
-[Abrir demonstração](https://soubeatrizkaroline.github.io/sentinela-lunar/) · [Explorar a metodologia](./docs/metodologia.md) · [Consultar fontes](./docs/fontes.md) · [Contribuir](./CONTRIBUTING.md)
+[Abrir demonstração](https://soubeatrizkaroline.github.io/Demo_SentinelaLunar/) · [Explorar a metodologia](./docs/metodologia.md) · [Consultar fontes](./docs/fontes.md) · [Contribuir](./CONTRIBUTING.md)
 
-![Qualidade](https://github.com/SouBeatrizKaroline/sentinela-lunar/actions/workflows/ci.yml/badge.svg)
+![Qualidade](https://github.com/SouBeatrizKaroline/Demo_SentinelaLunar/actions/workflows/ci.yml/badge.svg)
 ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-7c9b51)
 
 ![Interface da SENTINELA Lunar com mapa de regiões e painel de cenário](./docs/preview.png)
@@ -36,9 +36,9 @@ O MVP trabalha com três frentes: **água, produção de oxigênio e terras rara
 Tenha Node.js 22.12 ou superior e npm instalados. As dependências e os scripts estão em [package.json](./package.json).
 
 ```bash
-git clone https://github.com/SouBeatrizKaroline/sentinela-lunar.git
-cd sentinela-lunar
-npm install
+git clone https://github.com/SouBeatrizKaroline/Demo_SentinelaLunar.git
+cd Demo_SentinelaLunar
+npm ci
 npm run dev
 ```
 

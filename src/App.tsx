@@ -72,7 +72,12 @@ export default function App() {
   }
   function resetScenario() {
     setScenario({ ...defaultScenario }); setSelectedId(sites[0].id);
-    try { localStorage.removeItem(STORAGE_KEY); } catch { /* Storage may be unavailable. */ }
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      setToast('Premissas restauradas só nesta sessão. O cenário salvo pode voltar ao recarregar.');
+      return;
+    }
     setToast('Premissas iniciais restauradas.');
   }
   function exportReport() {
