@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  isMissionDate,
   buildReport,
   defaultScenario,
   evaluateSite,
@@ -164,5 +165,16 @@ describe('relatório de decisão', () => {
 
   it('rejeita um local desconhecido em vez de relatar outro silenciosamente', () => {
     expect(() => buildReport(defaultScenario, 'inexistente')).toThrow('Local selecionado');
+  });
+});
+
+describe('datas de referência', () => {
+  it('rejeita datas normalizadas automaticamente e anos fora da faixa', () => {
+    for (const value of ['2026-02-29', '2026-04-31', '2019-12-31', '2101-01-01', '', null]) {
+      expect(isMissionDate(value)).toBe(false);
+    }
+    for (const value of ['2020-01-01', '2024-02-29', '2100-12-31']) {
+      expect(isMissionDate(value)).toBe(true);
+    }
   });
 });

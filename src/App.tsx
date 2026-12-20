@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDownToLine, ArrowRight, ArrowUpRight, Atom, BookOpen, Check, CheckCircle2, ChevronRight, CircleHelp, Compass, Database, Droplets, ExternalLink, FlaskConical, GitCompareArrows, Info, Layers, Menu, Mountain, Orbit, Radio, RotateCcw, Save, Search, ShieldCheck, SlidersHorizontal, Sparkles, Target, X, Zap } from 'lucide-react';
 import Moon from './Moon';
-import { sites, sources, defaultScenario, evaluateSite, rankSites, buildReport, type Scenario, type Resource, type Site } from './domain';
+import { isMissionDate, sites, sources, defaultScenario, evaluateSite, rankSites, buildReport, type Scenario, type Resource, type Site } from './domain';
 
 type View = 'explore' | 'compare' | 'sources' | 'method';
 const resourceNames: Record<Resource, string> = { all: 'Todos os recursos', oxygen: 'Oxigênio', water: 'Água', ree: 'Terras raras' };
@@ -17,7 +17,7 @@ function readSaved(): { scenario: Scenario; selectedId: string } | null {
     const s = saved.scenario;
     if (!s || !['all', 'water', 'oxygen', 'ree'].includes(s.resource) || !['research', 'extraction'].includes(s.objective)) return null;
     if (![s.energy, s.terrainLimit].every(v => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 100)) return null;
-    if (typeof s.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s.date) || !Number.isFinite(Date.parse(s.date))) return null;
+    if (!isMissionDate(s.date)) return null;
     return saved;
   } catch { return null; }
 }
@@ -124,7 +124,7 @@ export default function App() {
             <section className="scenario-panel" aria-labelledby="scenario-title"><div className="section-title"><span className="eyebrow">SUAS PREMISSAS</span><SlidersHorizontal size={17} /></div><h2 id="scenario-title">Desenhe o cenário</h2><p className="subtle">Uma mudança nas condições pode mudar sua próxima decisão.</p><label className="field-label" htmlFor="objective">Objetivo da missão</label><select id="objective" value={scenario.objective} onChange={e => updateScenario({ objective: e.target.value as Scenario['objective'] })}><option value="research">Pesquisa e prospecção</option><option value="extraction">Teste de extração</option></select>
               <div className="range-block"><label htmlFor="energy"><span><Zap size={16} />Orçamento de energia</span><output>{scenario.energy}<small>/100</small></output></label><input id="energy" type="range" min="0" max="100" step="1" value={scenario.energy} onChange={e => updateScenario({ energy: Number(e.target.value) })} style={{ '--range': `${scenario.energy}%` } as React.CSSProperties} /><div className="range-scale"><span>Restrito</span><span>Amplo</span></div></div>
               <div className="range-block"><label htmlFor="terrain"><span><Mountain size={16} />Capacidade no terreno</span><output>{scenario.terrainLimit}<small>/100</small></output></label><input id="terrain" type="range" min="0" max="100" step="1" value={scenario.terrainLimit} onChange={e => updateScenario({ terrainLimit: Number(e.target.value) })} style={{ '--range': `${scenario.terrainLimit}%` } as React.CSSProperties} /><div className="range-scale"><span>Conservadora</span><span>Avançada</span></div></div>
-              <label className="field-label date-label" htmlFor="mission-date">Data de referência</label><input id="mission-date" type="date" min="2020-01-01" max="2100-12-31" value={scenario.date} onChange={e => { if (e.target.value) updateScenario({ date: e.target.value }); }} /><span className="field-hint">Organiza o relatório. Não calcula janelas reais.</span><div className="simulation-note"><Info size={15} /><span>Índices ilustrativos de 0 a 100. Sem unidade física ou medição local.</span></div><div className="scenario-actions"><button className="button primary" onClick={saveScenario}><Save size={16} />Salvar cenário</button><button className="icon-button reset" onClick={resetScenario} title="Restaurar cenário" aria-label="Restaurar cenário"><RotateCcw size={17} /></button></div>
+              <label className="field-label date-label" htmlFor="mission-date">Data de referência</label><input id="mission-date" type="date" min="2020-01-01" max="2100-12-31" value={scenario.date} onChange={e => { if (isMissionDate(e.target.value)) updateScenario({ date: e.target.value }); }} /><span className="field-hint">Organiza o relatório. Não calcula janelas reais.</span><div className="simulation-note"><Info size={15} /><span>Índices ilustrativos de 0 a 100. Sem unidade física ou medição local.</span></div><div className="scenario-actions"><button className="button primary" onClick={saveScenario}><Save size={16} />Salvar cenário</button><button className="icon-button reset" onClick={resetScenario} title="Restaurar cenário" aria-label="Restaurar cenário"><RotateCcw size={17} /></button></div>
             </section>
           </div>
           <div className="content-heading"><div><span className="eyebrow">DO MAPA À PERGUNTA</span><h2>Regiões para investigar</h2></div><button className="text-button" onClick={() => navigate('compare')}>Comparar regiões <ArrowRight size={17} /></button></div>

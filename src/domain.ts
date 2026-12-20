@@ -462,3 +462,10 @@ export function buildReport(scenario: Scenario, selectedId: string): string {
     '',
   ].join('\n');
 }
+
+export function isMissionDate(value: unknown): value is string {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  if (value < '2020-01-01' || value > '2100-12-31') return false;
+  const timestamp = Date.parse(value);
+  return Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === value;
+}
